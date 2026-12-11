@@ -2,6 +2,7 @@
 #include "solenoid.h"
 #include "stepper.h"
 #include <Arduino.h>
+#include "bopItSequence.h"
 
 const int TWIST_STEPS = 100;  // perchance this is a guess so it will be revised later
 const int PULL_DISTANCE = 10; // also perchance a guess
@@ -25,13 +26,17 @@ void pull()
     linearActuator(0);
 }
 
-// actual bopit playing sequence
-void setup()
+void bopitSetup()
 {
     solenoidInit();
-    stepperInit();
     linearActuatorSetup();
+    stepperInit();
+    bopItSequence();
+}
 
+// actual bopit playing sequence
+void bopItSequence()
+{
     delay(3000); // adding this for safety purposes but I might get rid of it if you guys make me mad
 
     bop();

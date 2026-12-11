@@ -1,16 +1,25 @@
 #include <Arduino.h>
 #include "stepper.h"
 #include "solenoid.h"
+#include "linearActuator.h"
+#include "bopItSequence.h"
 
 void setup()
 {
-    // stepperInit();
-    solenoidInit();
+    stepperInit();
+    //   bopitSetup();
+    // linearActuatorSetup();
+    // solenoidInit();
 }
 
 void loop()
 {
-    // stepperCCW(200);
-    solenoid();
-    delay(500);
+    // bopItSequence();
+    stepperCCW(200);
+    // Serial.println("loop");
+    // delay(1000);
+    // linearActuator(0);
+    // delay(2000);
+    // linearActuator(0);
+    // solenoid();
 }

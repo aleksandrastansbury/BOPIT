@@ -7,6 +7,9 @@ JrkG2Serial jrk(Serial1);
 void linearActuatorSetup()
 {
     Serial1.begin(9600, SERIAL_8N1, JRK_RX, JRK_TX);
+    delay(500);
+    jrk.getErrorFlagsHalting();
+    jrk.setTarget(2048);
 }
 
 void linearActuator(int distance)
