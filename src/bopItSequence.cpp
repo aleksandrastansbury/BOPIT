@@ -10,7 +10,7 @@ const int PULL_DISTANCE = 10; // also perchance a guess
 // pretty self explanatory, bop function activates solenoid
 void bop()
 {
-    solenoid;
+    solenoid();
 }
 
 // twist function uses stepper
@@ -23,6 +23,7 @@ void twist()
 void pull()
 {
     linearActuator(PULL_DISTANCE);
+    delay(1000);
     linearActuator(0);
 }
 

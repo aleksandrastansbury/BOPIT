@@ -1,8 +1,8 @@
 #include "stepper.h"
 #include <Arduino.h>
 
-#define STEP_PIN 4 // stepper pin
-#define DIR_PIN 5  // direction pin
+#define STEP_PIN 5 // stepper pin
+#define DIR_PIN 4  // direction pin
 
 void stepperInit()
 {

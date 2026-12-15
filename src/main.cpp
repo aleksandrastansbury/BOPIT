@@ -6,20 +6,22 @@
 
 void setup()
 {
-    stepperInit();
-    //   bopitSetup();
-    // linearActuatorSetup();
+    // stepperInit();
+    // bopitSetup();
+    linearActuatorSetup();
     // solenoidInit();
 }
 
 void loop()
 {
     // bopItSequence();
-    stepperCCW(200);
-    // Serial.println("loop");
-    // delay(1000);
-    // linearActuator(0);
-    // delay(2000);
-    // linearActuator(0);
+    //  Serial.println("loop");
+    //  delay(1000);
+    //  linearActuator(0);
+    //  delay(2000);
+    linearActuator(20);
+    delay(1000);
+    linearActuator(0);
+    delay(1000);
     // solenoid();
 }
