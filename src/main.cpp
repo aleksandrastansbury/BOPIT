@@ -6,11 +6,10 @@
 
 void setup()
 {
-
-    bopitSetup();
+    bopitSetup(); // setup function for bopit sequence
 }
 
 void loop()
 {
-    bopItSequence();
+    bopItSequence(); // main sequence of code to play the bopit game
 }

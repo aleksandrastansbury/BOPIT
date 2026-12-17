@@ -4,8 +4,16 @@
 #include <Arduino.h>
 #include "bopItSequence.h"
 
-const int TWIST_STEPS = 100;  // perchance this is a guess so it will be revised later
-const int PULL_DISTANCE = 10; // also perchance a guess
+const int TWIST_STEPS = 75;   // takes ~75 steps to twist the knob
+const int PULL_DISTANCE = 30; // extends the linear actuator to full distance
+
+void bopitSetup() // sets up all the actuars for helper functions
+{
+    solenoidInit();
+    linearActuatorSetup();
+    stepperInit();
+    bopItSequence();
+}
 
 // pretty self explanatory, bop function activates solenoid
 void bop()
@@ -27,20 +35,15 @@ void pull()
     linearActuator(0);
 }
 
-void bopitSetup()
-{
-    solenoidInit();
-    linearActuatorSetup();
-    stepperInit();
-    bopItSequence();
-}
-
 // actual bopit playing sequence
 void bopItSequence()
 {
-    delay(3000); // adding this for safety purposes but I might get rid of it if you guys make me mad
+    delay(500);
 
     bop();
+    delay(4370);
+    bop();
+    delay(1200);
     twist();
     pull();
 }
